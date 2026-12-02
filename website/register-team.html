@@ -445,7 +445,9 @@ a.tlItem{position:relative;overflow:hidden}
   <h1>Game Up League:</h1>
   <p class="sub">Team Registration Form</p>
 
-  <div class="feeBox">
+  <div class="notice" id="closedNotice" style="display:none"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5 21 19H3L12 3.5z"/><line x1="12" y1="9.5" x2="12" y2="14"/><circle cx="12" cy="16.8" r=".6" fill="currentColor" stroke="none"/></svg>Team owner registration is closed — all slots for this season are full. Thanks for your interest; look out for next season's announcement.</div>
+
+  <div class="feeBox" id="feeBox">
    <div><div class="label">Team Entry Fee</div></div>
    <div class="price" id="feeAmount">Loading…</div>
   </div>
@@ -457,13 +459,22 @@ a.tlItem{position:relative;overflow:hidden}
    window.__gulContentPromise.then(c => {
      const teamFee = (c.teamRegistration && c.teamRegistration.fee) || 12000;
      document.getElementById('feeAmount').innerHTML = '₹' + teamFee.toLocaleString('en-IN') + '<small> / team</small>';
+     // Team registration can be closed outright from content.json (e.g. all
+     // slots full ahead of the auction) - hides the fee box, the form and
+     // the payment section, showing just the closed notice instead.
+     if (c.teamRegistration && c.teamRegistration.closed) {
+       document.getElementById('closedNotice').style.display = 'block';
+       document.getElementById('feeBox').style.display = 'none';
+       document.getElementById('teamNotice').style.display = 'none';
+       document.getElementById('teamCard').style.display = 'none';
+     }
    }).catch(() => { document.getElementById('feeAmount').textContent = '₹11,000'; });
   </script>
 
-  <div class="notice"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5 21 19H3L12 3.5z"/><line x1="12" y1="9.5" x2="12" y2="14"/><circle cx="12" cy="16.8" r=".6" fill="currentColor" stroke="none"/></svg>Fill in your team's details, then pay the entry fee via UPI and attach your payment screenshot at the bottom — the Submit button only unlocks once the screenshot is attached.</div>
+  <div class="notice" id="teamNotice"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5 21 19H3L12 3.5z"/><line x1="12" y1="9.5" x2="12" y2="14"/><circle cx="12" cy="16.8" r=".6" fill="currentColor" stroke="none"/></svg>Fill in your team's details, then pay the entry fee via UPI and attach your payment screenshot at the bottom — the Submit button only unlocks once the screenshot is attached.</div>
   </div>
 
-  <div class="card">
+  <div class="card" id="teamCard">
    <form id="regForm">
 
     <div class="sectionTitle">1 · Team Details</div>

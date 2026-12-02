@@ -22,20 +22,21 @@
     "teamCountDesc": "Home-and-away league format. Full playoff/knockout structure to be confirmed.",
     "playersPerTeamTitle": "8 Players per Team",
     "playersPerTeamDesc": "Squad size for RELOADED.",
-    "registrationWindow": "Registrations open 1 Nov – 9 Dec 2026, 9 PM sharp",
+    "registrationWindow": "Registrations open 1 Nov – 12 Dec 2026",
     "scheduleNote": ""
   },
 
   "registration": {
     "_instructions": "Early Bird is shown automatically until early_bird.end (tonight, 7 Nov 2026 11:59:59 PM) - the site switches itself to Solo + Referral the moment that passes, no manual flip needed. Edit price/window/note below and it updates live.",
     "early_bird": { "label": "Early Bird", "price": 1600, "window": "1 – 7 Nov 2026", "note": "", "end": "2026-11-07T23:59:59+05:30" },
-    "solo": { "label": "Solo", "price": 1800, "window": "8 Nov – 9 Dec 2026", "note": "" },
+    "solo": { "label": "Solo", "price": 1800, "window": "8 Nov – 12 Dec 2026", "note": "" },
     "referral": { "label": "The Squad Pass", "pricePerPlayer": 1600, "groupSize": 2, "note": "Bring friends along — everyone in the group pays ₹1,600 each, paid together in one go.", "window": "17 – 19 Nov 2026", "end": "2026-11-19T23:59:59+05:30" },
-    "regular": { "label": "Regular", "price": 1800, "window": "8 Nov – 9 Dec 2026", "note": "", "end": "2026-12-09T21:00:00+05:30" }
+    "regular": { "label": "Regular", "price": 1800, "window": "8 Nov – 12 Dec 2026", "note": "", "end": "2026-12-12T23:59:59+05:30" }
   },
 
   "teamRegistration": {
-    "_note": "Flat fee, no Early Bird tier for teams. Fee updated to Rs 12,000 per GUL's typed instruction list, 28 Oct 2026.",
+    "_note": "Flat fee, no Early Bird tier for teams. Fee updated to Rs 12,000 per GUL's typed instruction list, 28 Oct 2026. Closed 3 Dec 2026 - all team slots full ahead of the 13 Dec auction.",
+    "closed": true,
     "fee": 12000
   },
 
