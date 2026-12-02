@@ -1360,7 +1360,7 @@ window.__gulData
     set('teamCountDesc', c.season2.teamCountDesc);
     set('playersPerTeamTitle', c.season2.playersPerTeamTitle);
     set('playersPerTeamDesc', c.season2.playersPerTeamDesc);
-    set('pillRegWindow', c.season2.registrationWindow);
+    document.getElementById('pillRegWindow').style.display = 'none';
 
     // Early Bird is shown automatically until its own end-time passes - no
     // manual flip needed. The moment that passes (8 Nov 2026 00:00), the site
@@ -1393,15 +1393,17 @@ window.__gulData
       } else {
         document.getElementById('offerOldPrice').style.display = 'none';
       }
-      set('offerNote', 'Valid ' + earlyBird.window + (earlyBird.note ? ' — ' + earlyBird.note : ''));
-      slides.push({ html: '🔥 EARLY BIRD — <b>₹' + earlyBird.price.toLocaleString('en-IN') + '/player</b> · closes tonight', endIso: earlyBird.end });
+      set('offerNote', earlyBird.note || '');
+      slides.push({ html: '🔥 EARLY BIRD — <b>₹' + earlyBird.price.toLocaleString('en-IN') + '/player</b>', endIso: null });
     } else {
       set('soloPrice', '₹' + solo.price.toLocaleString('en-IN'));
-      set('soloNote', 'Valid ' + solo.window);
+      set('soloNote', '');
       const referralOpen = !!(referral.end && Date.now() <= new Date(referral.end).getTime());
       document.getElementById('referralCard').style.display = referralOpen ? 'block' : 'none';
-      const soloDate = (c.registration.regular && c.registration.regular.end) ? new Date(c.registration.regular.end).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-      slides.push({ html: '🔥 Solo Registration — <b>₹' + solo.price.toLocaleString('en-IN') + '/player</b> · closes ' + soloDate, endIso: c.registration.regular && c.registration.regular.end });
+      // Deadline dates are deliberately not shown anywhere on the homepage -
+      // registration just closes quietly on its own end date (still driven
+      // by regular.end under the hood, see isRegistrationClosed downstream).
+      slides.push({ html: '🔥 Solo Registration — <b>₹' + solo.price.toLocaleString('en-IN') + '/player</b>', endIso: null });
       if (referralOpen) {
         set('referralTag', '🔥 ' + (referral.label || 'The Squad Pass') + ' · ' + referral.groupSize + ' or More');
         const friendCount = referral.groupSize - 1;
@@ -1410,9 +1412,8 @@ window.__gulData
         set('referralMath', '₹' + referral.pricePerPlayer.toLocaleString('en-IN') + ' per player — bring ' + referral.groupSize + ' or more, everyone pays the same rate, one combined payment');
         const perPlayerSavings = solo.price - referral.pricePerPlayer;
         set('referralTotalBadge', '💰 Save ₹' + perPlayerSavings.toLocaleString('en-IN') + ' per player');
-        set('referralNote', '✅ ' + referral.note + ' ⏳ Valid ' + referral.window + '.');
-        const refDate = new Date(referral.end).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-        slides.push({ html: '⚡ ' + (referral.label || 'The Squad Pass') + ' (' + referral.groupSize + '+) — <b>₹' + referral.pricePerPlayer.toLocaleString('en-IN') + '/player</b> · closes ' + refDate, endIso: referral.end });
+        set('referralNote', '✅ ' + referral.note);
+        slides.push({ html: '⚡ ' + (referral.label || 'The Squad Pass') + ' (' + referral.groupSize + '+) — <b>₹' + referral.pricePerPlayer.toLocaleString('en-IN') + '/player</b>', endIso: null });
       }
     }
 

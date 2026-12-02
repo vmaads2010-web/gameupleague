@@ -625,7 +625,10 @@ a.tlItem{position:relative;overflow:hidden}
      if (!referralOpen && document.getElementById('regTypeReferral').checked) document.getElementById('regTypeSolo').checked = true;
      const sel = window.getRegSelection(c);
      document.getElementById('offerLabel').textContent = sel.label + ' Registration — Open Now';
-     document.getElementById('offerWindow').textContent = sel.window || '';
+     // Deadline dates/windows are deliberately not shown anywhere - the
+     // actual close still happens silently via isRegistrationClosed above,
+     // driven by regular.end, just with no visible countdown or date text.
+     document.getElementById('offerWindow').textContent = '';
      if (sel.isReferral) {
        const savePerPlayer = c.registration.solo.price - sel.quotedPerPlayer;
        document.getElementById('offerPrice').innerHTML = '₹' + sel.quotedPerPlayer.toLocaleString('en-IN') + '<small> / player</small>' +
@@ -641,9 +644,7 @@ a.tlItem{position:relative;overflow:hidden}
      if (window.renderPlayers) window.renderPlayers(sel.playerCount);
      if (window.updatePaymentUI) window.updatePaymentUI(c);
 
-     const endIso = window.isEarlyBirdActive(c) ? c.registration.early_bird.end :
-       (sel.isReferral ? c.registration.referral.end : (c.registration.regular && c.registration.regular.end));
-     startCountdown(endIso);
+     startCountdown(null);
    }
 
    document.querySelectorAll('input[name="regType"]').forEach(el => el.addEventListener('change', () => window.__gulContentPromise.then(renderOfferBox)));
