@@ -35,8 +35,8 @@
   },
 
   "teamRegistration": {
-    "_note": "Flat fee, no Early Bird tier for teams. Fee updated to Rs 12,000 per GUL's typed instruction list, 28 Oct 2026. Closed 3 Dec 2026 - all team slots full ahead of the 13 Dec auction.",
-    "closed": true,
+    "_note": "Flat fee, no Early Bird tier for teams. Fee updated to Rs 12,000 per GUL's typed instruction list, 28 Oct 2026. Reopened 8 Dec 2026 for exactly one slot after Bassein Boys withdrew.",
+    "closed": false,
     "fee": 12000
   },
 
