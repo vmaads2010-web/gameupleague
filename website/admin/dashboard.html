@@ -68,6 +68,7 @@ td.wrap-cell{white-space:normal;max-width:180px}
 .pill.pending{background:rgba(245,181,27,.15);color:var(--gold)}
 .pill.approved{background:rgba(22,134,92,.2);color:#6be3b3}
 .pill.rejected{background:rgba(227,38,46,.15);color:#ff9d9d}
+.pill.refunded{background:rgba(20,89,199,.2);color:#a9c6ff}
 .pill.paid{background:rgba(22,134,92,.2);color:#6be3b3}
 .pill.unpaid{background:rgba(255,255,255,.08);color:var(--muted)}
 .actionsCell{display:flex;gap:6px;flex-wrap:wrap}
@@ -135,6 +136,7 @@ td.wrap-cell{white-space:normal;max-width:180px}
         <option value="pending">Pending</option>
         <option value="approved">Approved</option>
         <option value="rejected">Rejected</option>
+        <option value="refunded">Refunded</option>
       </select>
       <select id="regPaymentFilter">
         <option value="">All payments</option>
@@ -1889,6 +1891,7 @@ if (!window.GUL_SUPABASE_URL || window.GUL_SUPABASE_URL.includes('PASTE')) {
         <td class="actionsCell">
           ${r.status !== 'approved' ? `<button class="okBtn" data-action="approve">Approve</button>` : ''}
           ${r.status !== 'rejected' ? `<button class="dangerBtn" data-action="reject">Reject</button>` : ''}
+          ${r.status !== 'refunded' ? `<button class="secondaryBtn" data-action="refund">💸 Refund</button>` : ''}
           ${!paid ? `<button class="secondaryBtn" data-action="markpaid">Mark Paid</button>` : ''}
           ${!paid ? `<a class="waBtn" target="_blank" rel="noopener" href="${waLink(r.mobile, reminderMessage(r.full_name, r.registration_code, r.quoted_fee_paise != null ? (r.quoted_fee_paise / 100) : ''))}">💬 Remind</a>` : `<a class="waBtn" target="_blank" rel="noopener" href="${waLink(r.mobile, paidConfirmMessage(r.full_name, r.registration_code))}">✅ Confirm</a>`}
           <button class="secondaryBtn" data-action="card">🪪 Card</button>
@@ -1934,6 +1937,10 @@ if (!window.GUL_SUPABASE_URL || window.GUL_SUPABASE_URL.includes('PASTE')) {
     } else if (btn.dataset.action === 'reject') {
       const { error } = await client.from('player_registrations').update({ status: 'rejected' }).eq('id', id);
       if (error) { showMsg('dashMsg', 'err', 'Reject failed: ' + error.message); btn.disabled = false; return; }
+    } else if (btn.dataset.action === 'refund') {
+      if (!confirm('Mark this player as refunded? This only updates their status here - log the actual money movement separately under Expenses.')) { btn.disabled = false; return; }
+      const { error } = await client.from('player_registrations').update({ status: 'refunded' }).eq('id', id);
+      if (error) { showMsg('dashMsg', 'err', 'Refund status update failed: ' + error.message); btn.disabled = false; return; }
     } else if (btn.dataset.action === 'markpaid') {
       const reg = (await client.from('player_registrations').select('*').eq('id', id).single()).data;
       const { error } = await client.from('payments').insert({
